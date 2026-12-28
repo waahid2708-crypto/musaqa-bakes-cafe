@@ -103,7 +103,8 @@ nav.links .call{background:var(--ink);color:var(--cream);padding:12px 20px;borde
 .price{font-weight:700;color:var(--accent);white-space:nowrap}
 .listbox{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:clamp(18px,4vw,44px);box-shadow:0 10px 24px rgba(52,32,15,.06)}
 .listbox h3{font-size:26px;font-style:italic;margin-bottom:8px}
-.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 56px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+@media(max-width:700px){.list{grid-template-columns:1fr}}
 .row{display:flex;align-items:baseline;gap:8px;padding:13px 0}
 .row .n{font-size:17px;line-height:1.35}
 .row .d{flex:1;border-bottom:2px dotted #C9B58A;min-width:16px}
