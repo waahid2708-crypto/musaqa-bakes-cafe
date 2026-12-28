@@ -124,6 +124,8 @@ nav.links .call{background:var(--ink);color:var(--cream);padding:12px 20px;borde
 .vbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .vbtns .b1{background:var(--gold-light);color:var(--ink);padding:15px 26px;border-radius:999px;font-weight:700}
 .vbtns .b2{border:1.5px solid var(--gold-light);color:var(--gold-light);padding:13.5px 24px;border-radius:999px;font-weight:700}
+.instagram-link{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;text-decoration:none}
+.instagram-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
 .shop{flex:1 1 320px;min-width:0;min-height:380px;border-radius:28px;border:1.5px solid var(--ink);overflow:hidden;position:relative;background:var(--ink)}
 .shop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .shop .cap{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(36,21,9,.82);color:#F3E7CF;border-radius:18px;padding:14px 18px}
@@ -149,7 +151,7 @@ footer .credit a{color:inherit;text-decoration:none}
 
 <div class="topbar">
   <b><span class="dot" id="dot"></span><span id="status">Open now</span></b>
-  <span>Tuesday to Sunday, 9:00 AM &ndash; 12:00 AM &middot; Monday closed</span>
+  <span>Monday to Sunday, 9:00 AM &ndash; 12:00 AM</span>
   <span>Newly opened in Altinho, Panaji</span>
   <a href="https://maps.app.goo.gl/ndyC37mbhPe9usdE7?g_st=ic">Get directions</a>
 </div>
@@ -161,7 +163,7 @@ footer .credit a{color:inherit;text-decoration:none}
     <a href="#menu">Menu</a>
     <a href="#visit">Visit</a>
     <a href="#story">About</a>
-    <a class="call" href="tel:+917058058740">Call us</a>
+    <a class="call" href="https://wa.me/917058058740" target="_blank" rel="noopener noreferrer">Call us on WhatsApp</a>
   </nav>
 </header>
 
@@ -224,12 +226,13 @@ footer .credit a{color:inherit;text-decoration:none}
   <div class="sec-head"><span class="orn">&#9670;</span><h2>Come say hello</h2></div>
   <div class="grid">
     <div class="vcard">
-      <div><small>Address</small><p>Shop No-10, Karim Mansion, 11/59/10, Behind Pharmacy College, Near Boba Nook, St. Inez, Altinho, Panaji, Goa 403001</p></div>
-      <div><small>Hours</small><p>Tuesday to Sunday, 9:00 AM &ndash; 12:00 AM (midnight); Monday closed</p></div>
-      <div><small>Call</small><p>+91 70580 58740</p></div>
+      <div><small>Address</small><p>Shop No-10, KARIM MANSION, 11/59/10, behind PHARMACY COLLEGE &amp; PATANJALI SHOP, near St.Inez, St. Inez, Altinho, Panaji, Goa 403001</p></div>
+      <div><small>Hours</small><p>Monday to Sunday, 9:00 AM &ndash; 12:00 AM (midnight)</p></div>
+      <div><small>WhatsApp</small><p>+91 70580 58740</p></div>
+      <div><small>Instagram</small><p><a class="instagram-link" href="https://www.instagram.com/musaqacafegoa?lqvp=MWQwajFiNWhsMGQwYw==" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"></circle></svg>DM us on Instagram</a></p></div>
       <div class="vbtns">
         <a class="b1" href="https://maps.app.goo.gl/ndyC37mbhPe9usdE7?g_st=ic">Get directions</a>
-        <a class="b2" href="tel:+917058058740">Call us</a>
+        <a class="b2" href="https://wa.me/917058058740" target="_blank" rel="noopener noreferrer">Call us on WhatsApp</a>
       </div>
     </div>
     <div class="shop">
@@ -332,12 +335,11 @@ window.addEventListener('resize',arrangeMobileMenu);
 qEl.addEventListener('input',search);
 var radios=document.querySelectorAll('.tabradio');
 for(var r=0;r<radios.length;r++){radios[r].addEventListener('change',function(){qEl.value='';search();});}
-// Open / closed status in Indian time, Tuesday to Sunday, 9:00 AM to midnight.
+// Open / closed status in Indian time, Monday to Sunday, 9:00 AM to midnight.
 (function(){
   var ist=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);
   var mins=ist.getHours()*60+ist.getMinutes();
-  var day=ist.getDay();
-  var open=day!==1&&mins>=540;
+  var open=mins>=540;
   document.getElementById('status').textContent=open?'Open now':'Closed now';
   document.getElementById('dot').className='dot'+(open?'':' closed');
 })();
